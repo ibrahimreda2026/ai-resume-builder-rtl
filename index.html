@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Suppress benign development websocket connection errors from Vite HMR behind proxies
+      if (typeof window !== "undefined") {
+        const originalConsoleError = console.error;
+        console.error = function(...args) {
+          const argStr = args.map(arg => {
+            try { return String(arg); } catch(e) { return ""; }
+          }).join(' ');
+          if (
+            argStr.includes("WebSocket") || 
+            argStr.includes("ws://") || 
+            argStr.includes("wss://") || 
+            argStr.includes("vite-hmr") ||
+            argStr.includes("failed to connect")
+          ) {
+            return; // Suppress benign Vite websocket connection warnings/errors
+          }
+          originalConsoleError.apply(console, args);
+        };
+        
+        const originalConsoleWarn = console.warn;
+        console.warn = function(...args) {
+          const argStr = args.map(arg => {
+            try { return String(arg); } catch(e) { return ""; }
+          }).join(' ');
+          if (
+            argStr.includes("WebSocket") || 
+            argStr.includes("ws://") || 
+            argStr.includes("wss://") || 
+            argStr.includes("vite-hmr") ||
+            argStr.includes("failed to connect")
+          ) {
+            return; // Suppress benign warnings
+          }
+          originalConsoleWarn.apply(console, args);
+        };
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

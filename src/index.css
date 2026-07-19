@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Alexandria", "IBM Plex Sans Arabic", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Custom scrollbar styling for a premium desktop feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Print CSS to guarantee a perfect multi-page layout when printing via browser */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0 !important;
+  }
+  
+  html, body {
+    width: 210mm !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background-color: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #root {
+    width: 210mm !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-resume {
+    display: block !important;
+    width: 210mm !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+    z-index: 9999999 !important;
+    overflow: visible !important;
+  }
+
+  .resume-preview-wrapper {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    width: 210mm !important;
+    height: auto !important;
+    max-height: none !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+
+  .print-page-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    max-height: 297mm !important;
+    position: relative !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    page-break-inside: avoid !important;
+    page-break-after: always !important;
+    break-inside: avoid !important;
+    break-after: page !important;
+  }
+}
+
+/* Force hex colors inside the A4 resume preview to bypass html2canvas oklch parsing failure */
+#resume-a4-page, .print-page-container {
+  background-color: #ffffff !important;
+}
+
+/* Background overrides for sky blue theme */
+#resume-a4-page .bg-white, .print-page-container .bg-white {
+  background-color: #ffffff !important;
+}
+#resume-a4-page .bg-slate-50, .print-page-container .bg-slate-50 {
+  background-color: #f8fafc !important;
+}
+#resume-a4-page .bg-slate-100, .print-page-container .bg-slate-100 {
+  background-color: #f8fafc !important;
+}
+#resume-a4-page .bg-slate-200, .print-page-container .bg-slate-200 {
+  background-color: #38bdf8 !important;
+}
+
+/* Border overrides for sky blue theme */
+#resume-a4-page .border-slate-100, .print-page-container .border-slate-100 {
+  border-color: #000000 !important;
+}
+#resume-a4-page .border-slate-200, .print-page-container .border-slate-200 {
+  border-color: #000000 !important;
+}
+#resume-a4-page .border-slate-300, .print-page-container .border-slate-300 {
+  border-color: #000000 !important;
+}
+
+/* Text overrides for sky blue theme */
+#resume-a4-page .text-slate-800, .print-page-container .text-slate-800 {
+  color: #000000 !important;
+}
+#resume-a4-page .text-slate-700, .print-page-container .text-slate-700 {
+  color: #000000 !important;
+}
+#resume-a4-page .text-slate-600, .print-page-container .text-slate-600 {
+  color: #000000 !important;
+}
+#resume-a4-page .text-slate-500, .print-page-container .text-slate-500 {
+  color: #000000 !important;
+}
+#resume-a4-page .text-slate-400, .print-page-container .text-slate-400 {
+  color: #000000 !important;
+}
+#resume-a4-page .text-slate-300, .print-page-container .text-slate-300 {
+  color: #38bdf8 !important;
+}
+

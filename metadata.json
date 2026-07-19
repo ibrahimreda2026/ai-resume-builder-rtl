@@ -1,0 +1,6 @@
+{
+  "name": "AI Resume Builder RTL",
+  "description": "A professional RTL (Arabic) & LTR (English) Resume Builder with pixel-perfect A4 PDF replica layouts, interactive real-time editing, local resume persistence, and intelligent server-side AI writing assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
